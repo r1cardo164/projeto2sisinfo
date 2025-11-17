@@ -2,7 +2,11 @@
 
 {% block content %}
     <h2>Todos os Posts</h2>
+    
+    <a href="{% url 'blog:post-create' %}">Criar Novo Post</a>
+    
     <hr>
+    
     {% for post in posts %}
         <article>
             <h3>
@@ -13,4 +17,4 @@
     {% empty %}
         <p>Nenhum post encontrado.</p>
     {% endfor %}
-{% endblock %}
+{% endblock %}  

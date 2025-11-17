@@ -2,6 +2,7 @@
 
 from django.shortcuts import render, get_object_or_404, redirect
 from .models import Post
+from .forms import PostForm
 def post_list(request):
     posts = Post.objects.all().order_by('-data_postagem')
     context = {
@@ -17,26 +18,34 @@ def post_detail(request, pk):
     return render(request, 'blog/post_detail.html', context)
 def post_create(request):
     if request.method == "POST":
-        novo_titulo = request.POST['titulo']
-        novo_conteudo = request.POST['conteudo']
-        
-        post = Post.objects.create(
-            titulo=novo_titulo,
-            conteudo=novo_conteudo
-        )
-        return redirect('blog:post-detail', pk=post.pk)
-    
-    return render(request, 'blog/post_form.html')
+        form = PostForm(request.POST)
+        if form.is_valid():
+            post = form.save()
+            return redirect('blog:post-detail', pk=post.pk)
+    else:
+        form = PostForm()
+    context = {
+        'form': form
+    }
+    return render(request, 'blog/post_form.html', context)
 def post_update(request, pk):
-    post = get_object_or_404(Post, pk=pk)  
+    post = get_object_or_404(Post, pk=pk)
+    
     if request.method == "POST":
-        post.titulo = request.POST['titulo']
-        post.conteudo = request.POST['conteudo']
-        post.save()
-        return redirect('blog:post-detail', pk=post.pk)
+
+        form = PostForm(request.POST, instance=post)
+        
+        if form.is_valid():
+       
+            form.save()
+            return redirect('blog:post-detail', pk=post.pk)
+    
+    else:
+
+        form = PostForm(instance=post)
     
     context = {
-        'post': post
+        'form': form
     }
     return render(request, 'blog/post_form.html', context)
 def post_delete(request, pk):
