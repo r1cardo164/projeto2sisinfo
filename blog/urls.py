@@ -1,0 +1,11 @@
+from django.urls import path
+from . import views
+app_name = 'blog'  
+
+
+urlpatterns = [
+    path('', views.post_list, name='post-list'),
+    path('post/<int:pk>/', views.post_detail, name='post-detail'),
+    path('post/novo/', views.post_create, name='post-create'),
+    path('post/<int:pk>/editar/', views.post_update, name='post-update'),
+]

@@ -1,0 +1,17 @@
+{% extends 'blog/base.html' %}
+
+{% block content %}
+    <h2>Confirmar Remoção</h2>
+    <hr>
+    
+    <p>Tem a certeza que quer apagar o post: "{{ post.titulo }}"?</p>
+    
+    <form action="" method="post">
+        {% csrf_token %}
+        
+        <button type="submit" style="color: red;">Sim, apagar</button>
+        
+        <a href="{% url 'blog:post-detail' post.pk %}">Cancelar</a>
+    </form>
+    
+{% endblock %}

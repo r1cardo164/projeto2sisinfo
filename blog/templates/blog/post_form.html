@@ -1,0 +1,28 @@
+{% extends 'blog/base.html' %}
+
+{% block content %}
+    
+    {% if post %}
+        <h2>Editar Post</h2>
+    {% else %}
+        <h2>Novo Post</h2>
+    {% endif %}
+
+    <form action="" method="post">
+        {% csrf_token %}
+        
+        <div>
+            <label for="titulo">Título:</label><br>
+            <input type="text" id="titulo" name="titulo" value="{{ post.titulo|default:'' }}">
+        </div>
+        <br>
+        <div>
+            <label for="conteudo">Conteúdo (pode usar HTML):</label><br>
+            <textarea id="conteudo" name="conteudo" rows="10" cols="50">
+                {{- post.conteudo|default:'' -}}
+            </textarea>
+        </div>
+        <br>
+        <button type="submit">Salvar Post</button>
+    </form>
+{% endblock %}

@@ -1,0 +1,16 @@
+{% extends 'blog/base.html' %}
+
+{% block content %}
+    <h2>Todos os Posts</h2>
+    <hr>
+    {% for post in posts %}
+        <article>
+            <h3>
+                <a href="{% url 'blog:post-detail' post.pk %}">{{ post.titulo }}</a>
+            </h3>
+            <p>Publicado em: {{ post.data_postagem|date:"d/m/Y" }}</p>
+        </article>
+    {% empty %}
+        <p>Nenhum post encontrado.</p>
+    {% endfor %}
+{% endblock %}
