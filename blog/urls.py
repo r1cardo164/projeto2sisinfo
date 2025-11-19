@@ -8,4 +8,5 @@ urlpatterns = [
     path('post/novo/', views.PostCreateView.as_view(), name='post-create'),
     path('post/<int:pk>/editar/', views.PostUpdateView.as_view(), name='post-update'),
     path('post/<int:pk>/apagar/', views.PostDeleteView.as_view(), name='post-delete'),
+    path('post/<int:pk>/comentar/', views.adicionar_comentario, name='add-comment'),
 ]

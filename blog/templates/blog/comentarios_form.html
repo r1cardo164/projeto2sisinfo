@@ -1,0 +1,13 @@
+{% extends 'blog/base.html' %}
+
+{% block content %}
+    <h2>Novo Comentário para: {{ form.instance.post.titulo }}</h2>
+    
+    <form method="POST">
+        {% csrf_token %}
+        {{ form.as_p }}
+        
+        <button type="submit">Enviar Comentário</button>
+        <a href="javascript:history.back()">Cancelar</a>
+    </form>
+{% endblock %}

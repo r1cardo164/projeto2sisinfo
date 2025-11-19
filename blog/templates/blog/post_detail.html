@@ -17,4 +17,39 @@
             {{ post.conteudo|safe }}
         </div>
     </article>
+    
+    <div style="margin-bottom: 20px;">
+        <hr>
+    
+    <h3>Comentários</h3>
+    
+    {% if user.is_authenticated %}
+        <div style="background-color: #f1f1f1; padding: 15px; border-radius: 5px; margin-bottom: 20px;">
+            
+            <form method="POST" action="{% url 'blog:add-comment' post.pk %}">
+                {% csrf_token %}
+                
+                {{ form.as_p }}
+                
+                <button type="submit" style="background-color: #28a745; color: white; border: none; padding: 8px 16px; border-radius: 4px; cursor: pointer;">
+                    Enviar
+                </button>
+            </form>
+        </div>
+    {% else %}
+        <p><em>Você precisa estar logado para comentar.</em></p>
+    {% endif %}
+    
+    {% for comentario in post.comentarios.all %}
+        {% endfor %}
+    </div>
+
+    {% for comentario in post.comentarios.all %}
+        <div style="border: 1px solid #ddd; padding: 15px; margin-bottom: 10px; border-radius: 5px; background-color: #f9f9f9;">
+            <strong>{{ comentario.author }}</strong>:
+            <p style="margin-top: 5px;">{{ comentario.text }}</p>
+            <small style="color: #666;">Em: {{ comentario.data_postagem|date:"d/m/Y H:i" }}</small>
+        </div>
+    {% endfor %}
+
 {% endblock %}
