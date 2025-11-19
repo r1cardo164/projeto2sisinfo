@@ -4,13 +4,15 @@
     <article>
         <h2>{{ post.titulo }}</h2>
         <p>Publicado em: {{ post.data_postagem|date:"d/m/Y H:i" }}</p>
-        
+
         <a href="{% url 'blog:post-update' post.pk %}">Editar este Post</a>
-        
         <a href="{% url 'blog:post-delete' post.pk %}" style="color: red; margin-left: 10px;">Apagar Post</a>
-        
+
         <hr>
-        
+
+        {% if post.imagem %}
+            <img src="{{ post.imagem }}" alt="Imagem do post" style="max-width: 100%; height: auto; display: block; margin-bottom: 20px;">
+        {% endif %}
         <div>
             {{ post.conteudo|safe }}
         </div>
