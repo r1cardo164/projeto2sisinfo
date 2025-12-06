@@ -1,7 +1,7 @@
 # blog/urls.py
 from django.urls import path
 from . import views
-from .views import adicionar_comentario
+from .views import adicionar_comentario, SignUpView
 
 app_name = 'blog'
 
@@ -15,4 +15,5 @@ urlpatterns = [
     path('categories/', views.CategoryListView.as_view(), name='category-list'),
     path('category/<str:name>/', views.CategoryDetailView.as_view(), name='category-detail'),
     path('post/<int:pk>/comment/', adicionar_comentario, name='add-comment'),
+    path('register/', SignUpView.as_view(), name='register'),
 ]

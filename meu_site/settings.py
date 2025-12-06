@@ -122,9 +122,8 @@ STATIC_URL = 'static/'
 
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 
-LOGIN_REDIRECT_URL = '/'
-
-LOGOUT_REDIRECT_URL = '/'
+LOGIN_REDIRECT_URL = 'blog:post-list'
+LOGOUT_REDIRECT_URL = 'blog:post-list'
 import os
 STATICFILES_DIRS = [
     os.path.join(BASE_DIR, 'blog/static'),
