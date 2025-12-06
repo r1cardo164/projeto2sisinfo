@@ -1,167 +1,104 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap');
 
 body {
-    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-    margin: 0;
-    padding: 0;
-    background-color: #f4f6f9;
-    color: #333;
-    line-height: 1.6;
+    background: #f4f6f9; 
+    color: #333333;
+    font-family: 'Poppins', sans-serif; 
+    margin-top: 5rem; 
 }
 
-a {
-    text-decoration: none;
-    color: #007bff;
+h1, h2, h3, h4, h5, h6 {
+    color: #2c3e50; 
+    font-weight: 600;
+}
+
+ul {
+    margin: 0;
+}
+
+.bg-steel {
+    background-color: #2c3e50 !important; 
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1); 
+}
+
+.site-header .navbar-nav .nav-link {
+    color: #dfe6e9;
+    font-weight: 400;
     transition: 0.3s;
 }
 
-a:hover {
-    color: #0056b3;
+.site-header .navbar-nav .nav-link:hover {
+    color: #ffffff; 
+    transform: translateY(-1px); 
 }
 
-/* --- 2. Cabeçalho e Menu (Navbar) --- */
-header {
-    background-color: #343a40;
-    color: #fff;
-    padding: 1rem 2rem;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+.content-section {
+    background: #ffffff;
+    padding: 25px;
+    border: 0;
+    border-radius: 8px; 
+    margin-bottom: 25px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.05);
 }
 
-header h1 {
-    margin: 0;
+.article-title {
+    color: #2c3e50;
+    text-decoration: none;
+    font-weight: bold;
     font-size: 1.5rem;
 }
 
-header h1 a {
-    color: #fff;
-    font-weight: bold;
+.article-title:hover {
+    color: #3498db; /
+    text-decoration: none;
 }
 
-nav a {
-    color: #e9ecef;
-    margin-left: 15px;
-    font-weight: 500;
+.article-content {
+    white-space: pre-line;
+    color: #555;
+    line-height: 1.6; /* Melhor leitura */
 }
 
-nav a:hover {
-    color: #fff;
-    text-decoration: underline;
-}
-
-nav span {
-    color: #adb5bd;
-    margin-right: 10px;
-}
-
-nav form {
-    display: inline;
-}
-
-nav button[type="submit"] {
-    background: none;
-    border: 1px solid #ff6b6b;
-    color: #ff6b6b;
-    cursor: pointer;
-    padding: 5px 10px;
-    border-radius: 4px;
+.article-metadata {
+    padding-bottom: 10px;
+    margin-bottom: 20px;
+    border-bottom: 1px solid #e3e3e3;
     font-size: 0.9rem;
-    margin-left: 10px;
-    transition: 0.3s;
 }
 
-nav button[type="submit"]:hover {
-    background-color: #ff6b6b;
-    color: white;
+.article-metadata a:hover {
+    color: #333;
+    text-decoration: none;
 }
-main {
-    max-width: 900px;
-    margin: 2rem auto;
-    padding: 2rem;
-    background-color: white;
-    border-radius: 8px;
-    box-shadow: 0 0 15px rgba(0,0,0,0.05);
+.list-group-item {
+    background-color: transparent;
+    border: 0;
+    padding: 10px 0;
+    color: #666;
 }
 
-/* --- 4. Formulários --- */
-form {
-    max-width: 100%;
-}
-
-form p {
-    margin-bottom: 1rem;
-}
-
-label {
-    display: block;
+.list-group-item-light {
+    color: #333;
     font-weight: bold;
-    margin-bottom: 5px;
-    color: #495057;
-}
-
-input[type="text"],
-input[type="password"],
-input[type="email"],
-textarea,
-select {
-    width: 100%;
-    padding: 10px;
-    border: 1px solid #ced4da;
-    border-radius: 4px;
-    box-sizing: border-box;
-    font-size: 1rem;
-}
-
-input:focus, textarea:focus {
-    border-color: #80bdff;
-    outline: 0;
-    box-shadow: 0 0 0 0.2rem rgba(0,123,255,.25);
-}
-
-button, input[type="submit"] {
-    display: inline-block;
-    font-weight: 400;
-    text-align: center;
-    vertical-align: middle;
-    cursor: pointer;
-    background-color: #28a745;
-    border: 1px solid #28a745;
-    color: white;
-    padding: 10px 20px;
-    font-size: 1rem;
-    border-radius: 4px;
-    transition: 0.3s;
-}
-
-button:hover, input[type="submit"]:hover {
-    background-color: #218838;
-    border-color: #1e7e34;
-}
-
-.helptext {
-    font-size: 0.8rem;
-    color: #6c757d;
-    display: block;
-    margin-top: 5px;
-}
-
-.post-card {
     border-bottom: 1px solid #eee;
-    padding-bottom: 1.5rem;
-    margin-bottom: 1.5rem;
-}
-
-.post-card h2 {
-    margin-top: 0;
-}
-
-.post-card h2 a {
-    color: #343a40;
-}
-
-.post-meta {
-    font-size: 0.9rem;
-    color: #888;
     margin-bottom: 10px;
+}
+.img-fluid {
+    border-radius: 5px;
+    margin-top: 10px;
+}
+.badge-info {
+    background-color: #3498db;
+    padding: 5px 10px;
+    font-weight: normal;
+}
+
+.btn-primary {
+    background-color: #3498db;
+    border-color: #3498db;
+}
+
+.btn-primary:hover {
+    background-color: #2980b9;
+    border-color: #2980b9;
 }
