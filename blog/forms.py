@@ -1,5 +1,5 @@
 from django import forms
-from .models import Post, Comentarios 
+from .models import Post, Comentarios, Categorias
 
 class PostForm(forms.ModelForm):
     class Meta:

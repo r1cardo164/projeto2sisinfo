@@ -1,20 +1,30 @@
 {% extends 'blog/base.html' %}
 
 {% block content %}
-    <h2>Todos os Posts</h2>
-    
-    <a href="{% url 'blog:post-create' %}">Criar Novo Post</a>
+
+    {% if active_category %}
+        <h2>Posts da Categoria: {{ active_category.name }}</h2>
+        <a href="{% url 'blog:category-list' %}">Voltar para Categorias</a>
+    {% else %}
+        <h2>Todos os Posts</h2>
+        <a href="{% url 'blog:post-create' %}">Criar Novo Post</a>
+    {% endif %}
     
     <hr>
-    
+
     {% for post in posts %}
         <article>
             <h3>
                 <a href="{% url 'blog:post-detail' post.pk %}">{{ post.titulo }}</a>
             </h3>
             <p>Publicado em: {{ post.data_postagem|date:"d/m/Y" }}</p>
+            
+            {% if post.categorias.all %}
+                <small>Categorias: 
+                    {% for cat in post.categorias.all %}
+                        {{ cat.name }}{% if not forloop.last %}, {% endif %}
+                    {% endfor %}
+                </small>
+            {% endif %}
         </article>
-    {% empty %}
-        <p>Nenhum post encontrado.</p>
-    {% endfor %}
-{% endblock %}  
+    {% endfor %}  {% endblock %}

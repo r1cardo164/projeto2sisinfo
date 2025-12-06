@@ -1,13 +1,27 @@
+{% load static %} 
 <!DOCTYPE html>
 <html lang="pt-br">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Meu Blog CRUD</title>
+    <link rel="stylesheet" href="{% static 'blog/style.css' %}">
 </head>
 <body>
     <header>
         <h1><a href="{% url 'blog:post-list' %}">Meu Blog com Django</a></h1>
+        <nav>
+            <a href="{% url 'blog:category-list' %}">Ver Categorias</a>
+            <a href="{% url 'login' %}">Fazer Login</a>
+            {% if user.is_authenticated %}
+            <span>Olá, {{ user.username }}!</span>
+            
+            <form action="{% url 'logout' %}" method="post" style="display:inline;">
+                {% csrf_token %}
+                <button type="submit" style="cursor:pointer; background:none; border:none; color:blue; text-decoration:underline;">Sair</button>
+            </form>
+            {% endif %}
+        </nav>
     </header>
     
     <main>

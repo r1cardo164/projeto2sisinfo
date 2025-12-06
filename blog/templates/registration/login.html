@@ -1,0 +1,13 @@
+{% extends 'blog/base.html' %} 
+
+{% block content %}
+<div style="max-width: 400px; margin: 2rem auto;">
+    <h2>Fazer Login</h2>
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit">Entrar</button>
+    </form>
+    <p>Não tem conta? <a href="{% url 'register' %}">Cadastre-se</a></p>
+</div>
+{% endblock %}

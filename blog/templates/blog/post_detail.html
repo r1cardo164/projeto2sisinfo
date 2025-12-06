@@ -5,6 +5,14 @@
         <h2>{{ post.titulo }}</h2>
         <p>Publicado em: {{ post.data_postagem|date:"d/m/Y H:i" }}</p>
 
+        {% if post.categories.all %}
+            <p><strong>Categorias:</strong> 
+                {% for cat in post.categorias.all %}
+                    <a href="{% url 'blog:category-detail' cat.pk %}">{{ cat.name }}</a>
+                    {% if not forloop.last %}, {% endif %}
+                {% endfor %}
+            </p>
+        {% endif %}
         <a href="{% url 'blog:post-update' post.pk %}">Editar este Post</a>
         <a href="{% url 'blog:post-delete' post.pk %}" style="color: red; margin-left: 10px;">Apagar Post</a>
 

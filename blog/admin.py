@@ -1,3 +1,5 @@
 from django.contrib import admin
-
-# Register your models here.
+from .models import Post, Comentarios, Categorias
+admin.site.register(Post)
+admin.site.register(Comentarios)
+admin.site.register(Categorias)
