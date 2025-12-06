@@ -1,29 +1,28 @@
-# blog/views.py
-
 from django.shortcuts import render, get_object_or_404, redirect
 from django.views.generic import ListView, DetailView, CreateView, UpdateView, DeleteView
 from django.urls import reverse_lazy
 from django.contrib.auth.decorators import login_required
 from django.contrib.auth.forms import UserCreationForm
 from django.views import generic
-from .models import Post
-from .forms import PostForm, ComentariosForm, Categorias
+from django.contrib.auth.mixins import LoginRequiredMixin, UserPassesTestMixin
 
+# CORREÇÃO 1: Importações limpas (sem 'Categorias')
+from .models import Post, Category
+from .forms import PostForm, ComentariosForm, CategoriaForm 
 
-class CategoriasListView(ListView):
-    model = Categorias
-    template_name = 'blog/categorias.html'
+class CategoryListView(ListView):
+    model = Category
+    template_name = 'blog/category_list.html'
     context_object_name = 'categories'
 
-
-class CategoriasDetailView(ListView):
+class CategoryDetailView(ListView):
     model = Post
     template_name = 'blog/post_list.html'
     context_object_name = 'posts'
 
     def get_queryset(self):
-        self.category = get_object_or_404(Categorias, pk=self.kwargs['pk'])
-        return Post.objects.filter(categorias=self.category).order_by('-data_postagem')
+        self.category = get_object_or_404(Category, name=self.kwargs['name'])
+        return Post.objects.filter(categories=self.category)
 
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
@@ -44,7 +43,20 @@ class PostDetailView(DetailView):
         context = super().get_context_data(**kwargs)
         context['form'] = ComentariosForm()
         return context
-class PostCreateView(CreateView):
+
+class PostCreateView(LoginRequiredMixin, CreateView): 
+    model = Post
+    form_class = PostForm
+    template_name = 'blog/post_form.html'
+    
+    def get_success_url(self):
+        return reverse_lazy('blog:post-detail', kwargs={'pk': self.object.pk})
+    
+    def form_valid(self, form):
+        form.instance.autor = self.request.user 
+        return super().form_valid(form)
+
+class PostUpdateView(LoginRequiredMixin, UpdateView): 
     model = Post
     form_class = PostForm
     template_name = 'blog/post_form.html'
@@ -52,15 +64,7 @@ class PostCreateView(CreateView):
     def get_success_url(self):
         return reverse_lazy('blog:post-detail', kwargs={'pk': self.object.pk})
 
-class PostUpdateView(UpdateView):
-    model = Post
-    form_class = PostForm
-    template_name = 'blog/post_form.html'
-    
-    def get_success_url(self):
-        return reverse_lazy('blog:post-detail', kwargs={'pk': self.object.pk})
-
-class PostDeleteView(DeleteView):
+class PostDeleteView(LoginRequiredMixin, DeleteView): 
     model = Post
     template_name = 'blog/post_confirm_delete.html'
     success_url = reverse_lazy('blog:post-list')
@@ -69,7 +73,7 @@ class SignUpView(generic.CreateView):
     form_class = UserCreationForm
     success_url = reverse_lazy('login')
     template_name = 'registration/register.html'
-    
+
 @login_required
 def adicionar_comentario(request, pk):
     post = get_object_or_404(Post, pk=pk)
@@ -84,5 +88,3 @@ def adicionar_comentario(request, pk):
             return redirect('blog:post-detail', pk=post.pk)
             
     return redirect('blog:post-detail', pk=post.pk)
-    
-    

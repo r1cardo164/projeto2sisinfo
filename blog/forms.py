@@ -1,10 +1,13 @@
 from django import forms
-from .models import Post, Comentarios, Categorias
+from .models import Post, Comentarios, Category
 
 class PostForm(forms.ModelForm):
     class Meta:
         model = Post  
-        fields = ['titulo', 'conteudo', 'imagem']
+        fields = ['titulo', 'conteudo', 'imagem', 'categories'] 
+        widgets = {
+            'categories': forms.CheckboxSelectMultiple(),
+        }
 
 class ComentariosForm(forms.ModelForm):
     class Meta:
@@ -13,3 +16,8 @@ class ComentariosForm(forms.ModelForm):
         labels = {
             'text': 'Deixe seu comentário',
         }
+
+class CategoriaForm(forms.ModelForm):
+    class Meta:
+        model = Category
+        fields = ['name', 'description']

@@ -3,15 +3,13 @@
 {% block content %}
 
     {% if active_category %}
-        <h2>Posts da Categoria: {{ active_category.name }}</h2>
-        <a href="{% url 'blog:category-list' %}">Voltar para Categorias</a>
+        <h1>Posts da Categoria: {{ active_category.name }}</h1>
+        <p>{{ active_category.description }}</p>
+        <a href="{% url 'blog:category-list' %}">← Voltar para Categorias</a>
+        <hr>
     {% else %}
-        <h2>Todos os Posts</h2>
-        <a href="{% url 'blog:post-create' %}">Criar Novo Post</a>
+        <h1>Todos os Posts</h1>
     {% endif %}
-    
-    <hr>
-
     {% for post in posts %}
         <article>
             <h3>

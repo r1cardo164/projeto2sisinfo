@@ -1,0 +1,14 @@
+{% extends 'blog/base.html' %}
+
+{% block content %}
+    <h2>Nova Categoria</h2>
+    <p>Adicione uma nova categoria ao site.</p>
+    
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit">Salvar Categoria</button>
+    </form>
+    
+    <a href="{% url 'blog:post-list' %}">Cancelar</a>
+{% endblock %}

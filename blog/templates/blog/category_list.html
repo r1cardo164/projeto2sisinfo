@@ -1,0 +1,17 @@
+{% extends 'blog/base.html' %}
+
+{% block content %}
+    <h2>Todas as Categorias</h2>
+    <ul>
+        {% for category in categories %}
+            <li>
+                <a href="{% url 'blog:category-detail' category.name %}">
+                    {{ category.name }}
+                </a>
+                - {{ category.description }}
+            </li>
+        {% empty %}
+            <li>Nenhuma categoria cadastrada.</li>
+        {% endfor %}
+    </ul>
+{% endblock %}

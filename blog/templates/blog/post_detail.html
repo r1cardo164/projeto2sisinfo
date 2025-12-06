@@ -1,63 +1,68 @@
 {% extends 'blog/base.html' %}
-
 {% block content %}
-    <article>
-        <h2>{{ post.titulo }}</h2>
-        <p>Publicado em: {{ post.data_postagem|date:"d/m/Y H:i" }}</p>
-
-        {% if post.categories.all %}
-            <p><strong>Categorias:</strong> 
-                {% for cat in post.categorias.all %}
-                    <a href="{% url 'blog:category-detail' cat.pk %}">{{ cat.name }}</a>
-                    {% if not forloop.last %}, {% endif %}
-                {% endfor %}
-            </p>
+  <article class="media content-section">
+    <div class="media-body">
+      <div class="article-metadata">
+        <a class="mr-2" href="#">{{ post.autor }}</a>
+        <small class="text-muted">{{ post.data_postagem|date:"d F, Y" }}</small>
+        
+        {% if object.autor == user %}
+          <div>
+            <a class="btn btn-secondary btn-sm mt-1 mb-1" href="{% url 'blog:post-update' post.pk %}">Editar</a>
+            <a class="btn btn-danger btn-sm mt-1 mb-1" href="{% url 'blog:post-delete' post.pk %}">Apagar</a>
+          </div>
         {% endif %}
-        <a href="{% url 'blog:post-update' post.pk %}">Editar este Post</a>
-        <a href="{% url 'blog:post-delete' post.pk %}" style="color: red; margin-left: 10px;">Apagar Post</a>
+      </div>
+      
+      <h2 class="article-title">{{ post.titulo }}</h2>
 
-        <hr>
+      {% if post.categories.all %}
+        <div class="mb-2">
+            <strong>Categorias:</strong>
+            {% for cat in post.categories.all %}
+                <a href="{% url 'blog:category-detail' cat.name %}" class="badge badge-info">{{ cat.name }}</a>
+            {% endfor %}
+        </div>
+      {% endif %}
 
-        {% if post.imagem %}
-            <img src="{{ post.imagem }}" alt="Imagem do post" style="max-width: 100%; height: auto; display: block; margin-bottom: 20px;">
-        {% endif %}
-        <div>
-            {{ post.conteudo|safe }}
-        </div>
-    </article>
-    
-    <div style="margin-bottom: 20px;">
-        <hr>
-    
-    <h3>Comentários</h3>
-    
-    {% if user.is_authenticated %}
-        <div style="background-color: #f1f1f1; padding: 15px; border-radius: 5px; margin-bottom: 20px;">
-            
-            <form method="POST" action="{% url 'blog:add-comment' post.pk %}">
-                {% csrf_token %}
-                
-                {{ form.as_p }}
-                
-                <button type="submit" style="background-color: #28a745; color: white; border: none; padding: 8px 16px; border-radius: 4px; cursor: pointer;">
-                    Enviar
-                </button>
-            </form>
-        </div>
-    {% else %}
-        <p><em>Você precisa estar logado para comentar.</em></p>
-    {% endif %}
-    
-    {% for comentario in post.comentarios.all %}
-        {% endfor %}
+      {% if post.imagem %}
+        <img src="{{ post.imagem }}" class="img-fluid mb-3" alt="Imagem do Post">
+      {% endif %}
+
+      <p class="article-content">{{ post.conteudo }}</p>
     </div>
+  </article>
 
-    {% for comentario in post.comentarios.all %}
-        <div style="border: 1px solid #ddd; padding: 15px; margin-bottom: 10px; border-radius: 5px; background-color: #f9f9f9;">
-            <strong>{{ comentario.author }}</strong>:
-            <p style="margin-top: 5px;">{{ comentario.text }}</p>
-            <small style="color: #666;">Em: {{ comentario.data_postagem|date:"d/m/Y H:i" }}</small>
+  <hr>
+  <h3>Comentários</h3>
+  
+  {% for comentario in post.comentarios.all %}
+    <div class="card mb-2">
+        <div class="card-body">
+            <strong>{{ comentario.author }}</strong> 
+            <small class="text-muted">em {{ comentario.data_postagem|date:"d/m/Y H:i" }}</small>
+            <p>{{ comentario.text }}</p>
         </div>
-    {% endfor %}
+    </div>
+  {% empty %}
+    <p>Nenhum comentário ainda. Seja o primeiro!</p>
+  {% endfor %}
+
+  <div class="card my-4">
+    <h5 class="card-header">Deixe um comentário:</h5>
+    <div class="card-body">
+      {% if user.is_authenticated %}
+          <form method="POST" action="{% url 'blog:add-comment' post.pk %}">
+            {% csrf_token %}
+            {{ form.as_p }}
+            <button type="submit" class="btn btn-primary">Enviar</button>
+          </form>
+      {% else %}
+          <p>Você precisa estar <a href="{% url 'login' %}">logado</a> para comentar.</p>
+      {% endif %}
+    </div>
+  </div>
+
+  <a href="{% url 'blog:post-list' %}" class="btn btn-outline-secondary btn-sm mb-3">Voltar</a>
 
 {% endblock %}
